@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test: La célula y la organización del cuerpo</title>
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
   <header>
@@ -16,7 +16,8 @@
       <div class="tarjeta">
         <h2>Examen tipo test</h2>
         <p>Cada examen tiene <strong>40 preguntas</strong> elegidas al azar de un banco de
-          <strong id="total-banco"></strong>, repartidas entre todos los temas. Salen primero las que aún no has visto.</p>
+          <strong id="total-banco"></strong>, repartidas entre todos los temas. Salen primero las que aún no has visto.
+          Cada respuesta se corrige al momento, con su explicación.</p>
         <ul id="lista-temas"></ul>
         <p id="progreso" class="suave"></p>
         <div class="botones">
@@ -43,7 +44,7 @@
       <form id="preguntas"></form>
 
       <div class="botones final">
-        <button id="btn-corregir" class="principal">Corregir examen</button>
+        <button id="btn-corregir" class="principal">Terminar y ver nota</button>
         <button id="btn-fallos" class="principal" hidden>Repetir solo los fallos</button>
         <button id="btn-repetir" hidden>Repetir este examen</button>
         <button id="btn-nuevo" hidden>Nuevo examen aleatorio</button>
@@ -52,7 +53,7 @@
     </section>
   </main>
 
-  <script src="preguntas.js"></script>
-  <script src="app.js"></script>
+  <script src="preguntas.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

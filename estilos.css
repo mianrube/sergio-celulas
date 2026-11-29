@@ -61,12 +61,20 @@ fieldset.pregunta { min-width: 0; }
 .opcion:hover { background: #f2faf8; }
 .opcion:has(input:checked) { border-color: #0f766e; background: #e3f4f0; }
 .opcion:has(input:disabled) { cursor: default; }
-.opcion.correcta { background: #dcfce7; border-color: #16a34a; font-weight: 600; }
+.opcion.correcta, .opcion.correcta:has(input:checked) { background: #dcfce7; border-color: #16a34a; font-weight: 600; }
 .opcion.incorrecta, .opcion.incorrecta:has(input:checked) { background: #fee2e2; border-color: #dc2626; }
 
 .pregunta.bien { border-left: 6px solid #16a34a; }
 .pregunta.mal { border-left: 6px solid #dc2626; }
 .aviso { margin: .6rem 0 0; font-weight: 600; }
+.explicacion {
+  margin: .4rem 0 0;
+  padding: .6rem .75rem;
+  background: #fefce8;
+  border-left: 4px solid #eab308;
+  border-radius: 6px;
+}
+.fuente { margin: .4rem 0 0; color: #5b706d; font-size: .85rem; }
 .bien .aviso { color: #15803d; }
 .mal .aviso { color: #b91c1c; }
 

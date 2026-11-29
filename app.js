@@ -94,6 +94,11 @@ function pintarExamen() {
       label.append(radio, crear("span", "", `${"abcd"[j]}) ${op.texto}`));
       caja.appendChild(label);
     });
+
+    // Aquí aparece la corrección; aria-live hace que los lectores de pantalla la anuncien
+    const zona = crear("div", "correccion");
+    zona.setAttribute("aria-live", "polite");
+    caja.appendChild(zona);
     form.appendChild(caja);
   });
 
@@ -114,18 +119,51 @@ function contestadas() {
   return examen.filter((_, i) => respuesta(i) !== null).length;
 }
 
+function esCorrecta(i) {
+  const elegida = respuesta(i);
+  return elegida !== null && examen[i].opciones[elegida].correcta;
+}
+
 function actualizarAvance() {
   const n = contestadas();
-  $("contador").textContent = `Contestadas: ${n} de ${examen.length}`;
+  const bien = examen.filter((_, i) => esCorrecta(i)).length;
+  $("contador").textContent = `Contestadas: ${n} de ${examen.length} · ✔ ${bien} · ✘ ${n - bien}`;
   $("avance").max = examen.length;
   $("avance").value = n;
+}
+
+// Corrige una pregunta: bloquea sus opciones, las colorea y muestra la explicación
+function revelar(i) {
+  const caja = $("p" + i);
+  if (caja.classList.contains("bien") || caja.classList.contains("mal")) return;
+
+  const { pregunta, opciones } = examen[i];
+  const elegida = respuesta(i);
+  const bien = esCorrecta(i);
+
+  caja.querySelectorAll(".opcion").forEach((label, j) => {
+    label.querySelector("input").disabled = true;
+    if (opciones[j].correcta) label.classList.add("correcta");
+    else if (j === elegida) label.classList.add("incorrecta");
+  });
+  caja.classList.add(bien ? "bien" : "mal");
+
+  const aviso = bien ? "✔ ¡Correcta!"
+    : elegida === null ? "✘ Sin contestar (la correcta está en verde)"
+    : "✘ Incorrecta (la correcta está en verde)";
+  const zona = caja.querySelector(".correccion");
+  zona.append(
+    crear("p", "aviso", aviso),
+    crear("p", "explicacion", pregunta.expl),
+    crear("p", "fuente", `📖 Repásalo en la página ${pregunta.pag} del PDF (${TEMAS[pregunta.t]}).`)
+  );
 }
 
 function corregir() {
   if (corregido) return;
   const sinContestar = examen.length - contestadas();
   if (sinContestar > 0 &&
-      !confirm(`Te quedan ${sinContestar} preguntas sin contestar. ¿Corregir igualmente?`)) {
+      !confirm(`Te quedan ${sinContestar} preguntas sin contestar. ¿Terminar igualmente?`)) {
     return;
   }
   corregido = true;
@@ -134,21 +172,8 @@ function corregir() {
   const porTema = {};
 
   examen.forEach((item, i) => {
-    const elegida = respuesta(i);
-    const bien = elegida !== null && item.opciones[elegida].correcta;
-    const caja = $("p" + i);
-
-    caja.querySelectorAll(".opcion").forEach((label, j) => {
-      label.querySelector("input").disabled = true;
-      if (item.opciones[j].correcta) label.classList.add("correcta");
-      else if (j === elegida) label.classList.add("incorrecta");
-    });
-
-    caja.classList.add(bien ? "bien" : "mal");
-    const aviso = bien ? "✔ Correcta"
-      : elegida === null ? "✘ Sin contestar (la correcta está en verde)"
-      : "✘ Incorrecta (la correcta está en verde)";
-    caja.appendChild(crear("p", "aviso", aviso));
+    const bien = esCorrecta(i);
+    revelar(i);
 
     const t = item.pregunta.t;
     porTema[t] = porTema[t] || { bien: 0, total: 0 };
@@ -208,7 +233,10 @@ $("btn-repetir").addEventListener("click", () => empezar(examen.map((x) => x.pre
 $("btn-fallos").addEventListener("click", () => empezar(fallos));
 $("btn-corregir").addEventListener("click", corregir);
 $("btn-inicio").addEventListener("click", irAlInicio);
-$("preguntas").addEventListener("change", actualizarAvance);
+$("preguntas").addEventListener("change", (e) => {
+  revelar(Number(e.target.name.slice(1)));
+  actualizarAvance();
+});
 $("preguntas").addEventListener("submit", (e) => e.preventDefault());
 $("solo-fallos").addEventListener("change", (e) => {
   document.querySelectorAll(".pregunta.bien").forEach((c) => { c.hidden = e.target.checked; });
