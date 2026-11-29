@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test: La célula y la organización del cuerpo</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>🔬 La célula y la organización del cuerpo</h1>
+  </header>
+
+  <main>
+    <section id="inicio">
+      <div class="tarjeta">
+        <h2>Examen tipo test</h2>
+        <p>Cada examen tiene <strong>40 preguntas</strong> elegidas al azar de un banco de
+          <strong id="total-banco"></strong>, repartidas entre todos los temas. Salen primero las que aún no has visto.</p>
+        <ul id="lista-temas"></ul>
+        <p id="progreso" class="suave"></p>
+        <div class="botones">
+          <button id="btn-empezar" class="principal">Empezar examen</button>
+          <button id="btn-reiniciar">Borrar mi progreso</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="examen" hidden>
+      <div id="barra" class="barra">
+        <span id="contador"></span>
+        <progress id="avance" value="0" max="40"></progress>
+      </div>
+
+      <div id="resultado" class="tarjeta resultado" hidden tabindex="-1">
+        <h2>Resultado</h2>
+        <p class="nota" id="nota"></p>
+        <p id="detalle"></p>
+        <ul id="por-temas"></ul>
+        <label class="filtro"><input type="checkbox" id="solo-fallos"> Ver solo las preguntas falladas</label>
+      </div>
+
+      <form id="preguntas"></form>
+
+      <div class="botones final">
+        <button id="btn-corregir" class="principal">Corregir examen</button>
+        <button id="btn-fallos" class="principal" hidden>Repetir solo los fallos</button>
+        <button id="btn-repetir" hidden>Repetir este examen</button>
+        <button id="btn-nuevo" hidden>Nuevo examen aleatorio</button>
+        <button id="btn-inicio">Volver al inicio</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="preguntas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
